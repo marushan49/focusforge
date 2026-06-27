@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FocusForge — Settings & Stats</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <div class="sidepanel-container">
+    <!-- Header -->
+    <header class="sp-header">
+      <div class="sp-logo">
+        <span>🔥</span>
+        <span class="sp-title">FocusForge</span>
+      </div>
+      <div class="sp-tabs">
+        <button class="tab-btn active" data-tab="stats">Stats</button>
+        <button class="tab-btn" data-tab="blocklist">Blocklist</button>
+        <button class="tab-btn" data-tab="settings">Settings</button>
+      </div>
+    </header>
+
+    <!-- Stats Tab -->
+    <section class="tab-content active" id="tab-stats">
+      <!-- Streak Card -->
+      <div class="streak-card">
+        <div class="streak-flame">🔥</div>
+        <div class="streak-info">
+          <div class="streak-number" id="streak-current">0</div>
+          <div class="streak-label">Day Streak</div>
+        </div>
+        <div class="streak-best">
+          <span class="streak-best-label">Best</span>
+          <span class="streak-best-value" id="streak-best">0</span>
+        </div>
+      </div>
+
+      <!-- Today's Stats -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-card-icon" style="background: rgba(76,175,80,0.1); color: #4CAF50;">⏱️</div>
+          <div class="stat-card-value" id="today-focus-time">0m</div>
+          <div class="stat-card-label">Focus Time</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-icon" style="background: rgba(255,152,0,0.1); color: #FF9800;">✅</div>
+          <div class="stat-card-value" id="today-sessions">0</div>
+          <div class="stat-card-label">Sessions</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-icon" style="background: rgba(231,76,60,0.1); color: #e74c3c;">🚫</div>
+          <div class="stat-card-value" id="today-blocked">0</div>
+          <div class="stat-card-label">Sites Blocked</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-icon" style="background: rgba(156,39,176,0.1); color: #9C27B0;">📊</div>
+          <div class="stat-card-value" id="today-efficiency">0%</div>
+          <div class="stat-card-label">Efficiency</div>
+        </div>
+      </div>
+
+      <!-- Weekly Overview -->
+      <div class="section-title">This Week</div>
+      <div class="weekly-chart" id="weekly-chart">
+        <div class="chart-bar" data-day="Mon"><div class="bar-fill"></div><span>M</span></div>
+        <div class="chart-bar" data-day="Tue"><div class="bar-fill"></div><span>T</span></div>
+        <div class="chart-bar" data-day="Wed"><div class="bar-fill"></div><span>W</span></div>
+        <div class="chart-bar" data-day="Thu"><div class="bar-fill"></div><span>T</span></div>
+        <div class="chart-bar" data-day="Fri"><div class="bar-fill"></div><span>F</span></div>
+        <div class="chart-bar" data-day="Sat"><div class="bar-fill"></div><span>S</span></div>
+        <div class="chart-bar" data-day="Sun"><div class="bar-fill"></div><span>S</span></div>
+      </div>
+
+      <!-- Premium analytics lock -->
+      <div class="premium-lock" id="analytics-lock">
+        <div class="lock-icon">🔒</div>
+        <div class="lock-text">Detailed analytics available with Premium</div>
+        <button class="upgrade-btn" id="upgrade-stats">Upgrade to Premium</button>
+      </div>
+    </section>
+
+    <!-- Blocklist Tab -->
+    <section class="tab-content" id="tab-blocklist">
+      <div class="list-section">
+        <div class="list-header">
+          <h3>Blocked Sites</h3>
+          <span class="list-count" id="blocklist-count">0/3</span>
+        </div>
+        <div class="add-site-form">
+          <input type="text" id="blocklist-input" placeholder="Add domain (e.g. facebook.com)">
+          <button class="add-btn" id="blocklist-add">Add</button>
+        </div>
+        <div class="site-list" id="blocklist-items"></div>
+      </div>
+
+      <div class="list-section">
+        <div class="list-header">
+          <h3>Allowlist (Break Time)</h3>
+          <span class="list-subtitle">Sites allowed during breaks</span>
+        </div>
+        <div class="add-site-form">
+          <input type="text" id="allowlist-input" placeholder="Add domain (e.g. music.youtube.com)">
+          <button class="add-btn secondary" id="allowlist-add">Add</button>
+        </div>
+        <div class="site-list" id="allowlist-items"></div>
+      </div>
+    </section>
+
+    <!-- Settings Tab -->
+    <section class="tab-content" id="tab-settings">
+      <div class="settings-group">
+        <div class="settings-group-title">Timer Settings</div>
+        
+        <div class="setting-item">
+          <label>Work Duration</label>
+          <div class="setting-control">
+            <input type="number" id="setting-work" min="1" max="120" value="25">
+            <span class="unit">min</span>
+          </div>
+        </div>
+        
+        <div class="setting-item">
+          <label>Short Break</label>
+          <div class="setting-control">
+            <input type="number" id="setting-break" min="1" max="30" value="5">
+            <span class="unit">min</span>
+          </div>
+        </div>
+        
+        <div class="setting-item">
+          <label>Long Break</label>
+          <div class="setting-control">
+            <input type="number" id="setting-long-break" min="5" max="60" value="15">
+            <span class="unit">min</span>
+          </div>
+        </div>
+        
+        <div class="setting-item">
+          <label>Sessions before long break</label>
+          <div class="setting-control">
+            <input type="number" id="setting-sessions-long" min="2" max="10" value="4">
+          </div>
+        </div>
+      </div>
+
+      <div class="settings-group">
+        <div class="settings-group-title">Behavior</div>
+        
+        <div class="setting-item">
+          <label>Auto-start breaks</label>
+          <label class="toggle">
+            <input type="checkbox" id="setting-auto-break">
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+        
+        <div class="setting-item">
+          <label>Auto-start work after break</label>
+          <label class="toggle">
+            <input type="checkbox" id="setting-auto-work">
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+        
+        <div class="setting-item">
+          <label>Block sites during breaks</label>
+          <label class="toggle">
+            <input type="checkbox" id="setting-block-break">
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+        
+        <div class="setting-item">
+          <label>Notifications</label>
+          <label class="toggle">
+            <input type="checkbox" id="setting-notifications" checked>
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+      </div>
+
+      <div class="settings-group">
+        <div class="settings-group-title">Account</div>
+        <div class="setting-item">
+          <label>Plan</label>
+          <span class="plan-badge" id="plan-badge">Free</span>
+        </div>
+        <button class="upgrade-btn full-width" id="upgrade-settings">⚡ Upgrade to Premium</button>
+      </div>
+
+      <div class="settings-group">
+        <div class="settings-group-title">About</div>
+        <div class="about-info">
+          <p>FocusForge v1.0.0</p>
+          <p class="about-sub">Stay focused. Build habits. Forge your productivity.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="sidepanel.js"></script>
+</body>
+</html>
